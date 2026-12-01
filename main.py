@@ -27,7 +27,7 @@ product_list = []
 user_list = []
 
 while(1):
-    print("Enter")
+    print("\nEnter")
     print("0 -> Exit")
     print("1 -> Add Product")
     print("2 -> Add User")
@@ -38,7 +38,7 @@ while(1):
         print("\nExit Successful\n")
         break
 
-print("\n---Products---\n")
+print("\n---Products---")
 for product in product_list:
     product.display_product()
 
