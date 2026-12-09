@@ -1,4 +1,4 @@
-from datetime import datetime;
+from datetime import datetime
 from blinkit_model import Product, User, Address
 # DarkStore, StoreInventory, Order, OrderItem;
 
@@ -26,7 +26,7 @@ def add_Product(product_list: list[Product]):
 product_list = []
 user_list = []
 
-while(1):
+while(True):
     print("\nEnter")
     print("0 -> Exit")
     print("1 -> Add Product")
