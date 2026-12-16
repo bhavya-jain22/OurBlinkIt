@@ -14,8 +14,8 @@ def add_Product():
         return
     
     # product doesn't exist (new)
-    cp = int(input("Enter cost price: "))
-    mrp = int(input("Enter MRP: "))
+    cp = int(input("Enter cost price (in paise): "))
+    mrp = int(input("Enter MRP (in paise): "))
     quantity = int(input("Enter the quantity of the Product: "))
     category = input("Enter Category: ")
     description = input("Enter Description: ")
@@ -67,7 +67,7 @@ def buy_Product():
     Product.product_list[prod_id].quantity -= qty
     cart = User.user_list[user_id].cart
     cart[prod_id] = cart.get(prod_id, 0) + qty
-    print(f"Bought {Product.product_list[prod_id].name} with quantity {Product.product_list[prod_id].quantity}")
+    print(f"Bought {Product.product_list[prod_id].name} with quantity {qty}")
 
 while(True):
     print("\nEnter")
