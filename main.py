@@ -1,8 +1,29 @@
 from datetime import datetime
 from blinkit_model import Product, User, Address
-# DarkStore, StoreInventory, Order, OrderItem;
 
-def add_User(user_list: list[User]):
+def add_Product():
+    name = input("Enter the name of the Product: ")
+    unit = input("Enter the unit (500ml / 1Kg): ")
+
+    key = name+unit
+    # product already exists
+    if(key in Product.product_ids):
+        prod_id = Product.product_ids[key]
+        qty = int(input("Enter the quantity of the Product: "))
+        Product.product_list[prod_id].quantity += qty
+        return
+    
+    # product doesn't exist (new)
+    cp = int(input("Enter cost price: "))
+    mrp = int(input("Enter MRP: "))
+    quantity = int(input("Enter the quantity of the Product: "))
+    category = input("Enter Category: ")
+    description = input("Enter Description: ")
+    P = Product(name, unit, cp, mrp, quantity, category, description)
+    Product.product_ids[key] = P.id
+    Product.product_list.append(P)
+
+def add_User():
     name = input("Enter your name: ")
     role = input("Enter your role (customer, rider, storeAdmin): ")
     phone_number = input("Enter your phone number: ")
@@ -10,38 +31,64 @@ def add_User(user_list: list[User]):
     label = input("Enter a label for this address: ")
     address = Address(label, add)
     U = User(name, role, phone_number, address)
-    user_list.append(U)
+    User.user_ids[name] = U.user_id
+    User.user_list.append(U)
 
 
-def add_Product(product_list: list[Product]):
-    name = input("Enter the name of the Product: ")
-    unit = input("Enter the unit (500ml / 1Kg): ")
-    cp = float(input("Enter cost price: "))
-    mrp = float(input("Enter MRP: "))
-    category = input("Enter Category: ")
-    description = input("Enter Description: ")
-    P = Product(name, unit, cp, mrp, category, description)
-    product_list.append(P)
+def browse_Product():
+    print("\n---Products---")
+    for product in Product.product_list:
+        product.display_product()
 
-product_list = []
-user_list = []
+
+def buy_Product():
+    user_name = input("Enter your name: ")
+    if(user_name not in User.user_ids):
+        print('No user with this name')
+        return
+    user_id = User.user_ids[user_name]
+    prod_name = input("Enter the name of the Product you want to buy: ")
+    unit = input(f'Enter the unit of {prod_name}: ')
+    key = prod_name+unit
+    if(key not in Product.product_ids):
+        print('No Product found with name')
+        return
+    prod_id = Product.product_ids[key]
+    qty = int(input("Enter the quantity of the Product you want to buy: "))
+    if(qty<=0) : 
+        print("Buy again with a valid quantity")
+        return
+    if(Product.product_list[prod_id].quantity < qty) : 
+        print("Not enough Stock")
+        print("Available quantity: ", Product.product_list[prod_id].quantity)
+        return
+
+    # buy the product
+    Product.product_list[prod_id].quantity -= qty
+    cart = User.user_list[user_id].cart
+    cart[prod_id] = cart.get(prod_id, 0) + qty
+    print(f"Bought {Product.product_list[prod_id].name} with quantity {Product.product_list[prod_id].quantity}")
 
 while(True):
     print("\nEnter")
     print("0 -> Exit")
     print("1 -> Add Product")
     print("2 -> Add User")
+    print("3 -> Browse Product")
+    print("4 -> Buy Product")
     choice = int(input())
-    if(choice == 1) : add_Product(product_list)
-    elif(choice == 2) : add_User(user_list)
+    if(choice == 1) : add_Product()
+    elif(choice == 2) : add_User()
+    elif(choice == 3) : browse_Product()
+    elif(choice == 4) : buy_Product()
     else : 
         print("\nExit Successful\n")
         break
 
 print("\n---Products---")
-for product in product_list:
+for product in Product.product_list:
     product.display_product()
 
 print("\n---Users---")
-for user in user_list:
-    user.display_user(product_list)
+for user in User.user_list:
+    user.display_user()
