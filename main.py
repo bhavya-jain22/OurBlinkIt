@@ -58,10 +58,10 @@ def add_to_cart():
         return
     prod_id = Product.product_ids[key]
     qty = int(input("Enter the quantity of the Product you want to buy: "))
-    if(qty<=0) : 
+    if qty<=0 : 
         print("Buy again with a valid quantity")
         return
-    if(Product.product_list[prod_id].quantity < qty) : 
+    if Product.product_list[prod_id].quantity < qty : 
         print("Not enough Stock")
         print("Available quantity: ", Product.product_list[prod_id].quantity)
         return
@@ -81,19 +81,20 @@ def remove_from_cart():
     prod_name = input('Enter the name of the product you want to remove: ')
     unit = input(f'Enter the unit of {prod_name}: ')
     key = make_key(prod_name, unit)
-    if(key not in Product.product_ids):
+    if key not in Product.product_ids:
         print('No Product found !')
         return
     prod_id = Product.product_ids[key]
     u = User.user_list[user_id]
     cart = u.cart
-    if(prod_id not in cart):
+    if prod_id not in cart:
         print('Product not in cart !')
         return
     qty = int(input('Enter the quantity you want to remove: '))
-    cart[prod_id] -= min(qty, cart[prod_id])
-    Product.product_list[prod_id].quantity += min(qty, cart[prod_id])
-    if(cart[prod_id] == 0): cart.pop(prod_id, None)
+    removed = min(qty, cart[prod_id])
+    cart[prod_id] -= removed
+    Product.product_list[prod_id].quantity += removed
+    if cart[prod_id] == 0: cart.pop(prod_id, None)
     
 
 while(True):
