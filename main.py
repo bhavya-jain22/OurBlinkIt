@@ -1,6 +1,9 @@
 from datetime import datetime
 from blinkit_model import Product, User, Address
 
+def make_key(name: str, unit: str) -> tuple :
+    return (name.strip().lower(), unit.strip().lower().replace(" ", ""))
+
 def add_Product():
     name = input("Enter the name of the Product: ")
     unit = input("Enter the unit (500ml / 1Kg): ")
@@ -89,6 +92,8 @@ def remove_from_cart():
         return
     qty = int(input('Enter the quantity you want to remove: '))
     cart[prod_id] -= min(qty, cart[prod_id])
+    Product.product_list[prod_id].quantity += min(qty, cart[prod_id])
+    if(cart[prod_id] == 0): cart.pop(prod_id, None)
     
 
 while(True):
