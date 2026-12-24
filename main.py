@@ -46,7 +46,7 @@ def browse_Product():
 
 def add_to_cart():
     user_name = input("Enter your name: ")
-    if(user_name not in User.user_ids):
+    if user_name not in User.user_ids:
         print('No user with this name')
         return
     user_id = User.user_ids[user_name]
@@ -91,6 +91,9 @@ def remove_from_cart():
         print('Product not in cart !')
         return
     qty = int(input('Enter the quantity you want to remove: '))
+    if qty <= 0:
+        print("Enter valid quantity to remove")
+        return
     removed = min(qty, cart[prod_id])
     cart[prod_id] -= removed
     Product.product_list[prod_id].quantity += removed
