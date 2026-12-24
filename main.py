@@ -66,7 +66,7 @@ def add_to_cart():
         print("Available quantity: ", Product.product_list[prod_id].quantity)
         return
 
-    # buy the product
+    # add the product to cart
     Product.product_list[prod_id].quantity -= qty
     cart = User.user_list[user_id].cart
     cart[prod_id] = cart.get(prod_id, 0) + qty
