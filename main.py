@@ -41,7 +41,7 @@ def browse_Product():
         product.display_product()
 
 
-def buy_Product():
+def add_to_cart():
     user_name = input("Enter your name: ")
     if(user_name not in User.user_ids):
         print('No user with this name')
@@ -69,18 +69,40 @@ def buy_Product():
     cart[prod_id] = cart.get(prod_id, 0) + qty
     print(f"Bought {Product.product_list[prod_id].name} with quantity {qty}")
 
+def remove_from_cart():
+    user_name = input('Enter your name: ')
+    if(user_name not in User.user_ids):
+        print('No user with this name !')
+        return
+    user_id = User.user_ids[user_name]
+    prod_name = input('Enter the name of the product you want to remove: ')
+    unit = input(f'Enter the unit of {prod_name}: ')
+    key = prod_name + unit
+    if(key not in Product.product_ids):
+        print('No Product found !')
+        return
+    prod_id = Product.product_ids[prod_name]
+    cart = User.user_list[user_id]
+    if(prod_id not in cart):
+        print('Product not in cart !')
+        return
+    qty = int(input('Enter the quantity you want to remove: '))
+    cart[prod_id] -= min(qty, cart[prod_id])
+    
+
 while(True):
     print("\nEnter")
     print("0 -> Exit")
     print("1 -> Add Product")
     print("2 -> Add User")
     print("3 -> Browse Product")
-    print("4 -> Buy Product")
-    choice = int(input())
-    if(choice == 1) : add_Product()
-    elif(choice == 2) : add_User()
-    elif(choice == 3) : browse_Product()
-    elif(choice == 4) : buy_Product()
+    print("4 -> Add Product to your cart")
+    choice = input()
+    if(choice == '1') : add_Product()
+    elif(choice == '2') : add_User()
+    elif(choice == '3') : browse_Product()
+    elif(choice == '4') : add_to_cart()
+    elif(choice == '5') : remove_from_cart()
     else : 
         print("\nExit Successful\n")
         break
