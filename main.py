@@ -81,8 +81,9 @@ def remove_from_cart():
     if(key not in Product.product_ids):
         print('No Product found !')
         return
-    prod_id = Product.product_ids[prod_name]
-    cart = User.user_list[user_id]
+    prod_id = Product.product_ids[key]
+    u = User.user_list[user_id]
+    cart = u.cart
     if(prod_id not in cart):
         print('Product not in cart !')
         return
@@ -96,7 +97,8 @@ while(True):
     print("1 -> Add Product")
     print("2 -> Add User")
     print("3 -> Browse Product")
-    print("4 -> Add Product to your cart")
+    print("4 -> Add Product to your Cart")
+    print("5 -> Remove Product from your Cart")
     choice = input()
     if(choice == '1') : add_Product()
     elif(choice == '2') : add_User()
