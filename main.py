@@ -8,7 +8,7 @@ def add_Product():
     name = input("Enter the name of the Product: ")
     unit = input("Enter the unit (500ml / 1Kg): ")
 
-    key = name+unit
+    key = make_key(name, unit)
     # product already exists
     if(key in Product.product_ids):
         prod_id = Product.product_ids[key]
@@ -52,7 +52,7 @@ def add_to_cart():
     user_id = User.user_ids[user_name]
     prod_name = input("Enter the name of the Product you want to buy: ")
     unit = input(f'Enter the unit of {prod_name}: ')
-    key = prod_name+unit
+    key = make_key(prod_name, unit)
     if(key not in Product.product_ids):
         print('No Product found with name')
         return
@@ -80,7 +80,7 @@ def remove_from_cart():
     user_id = User.user_ids[user_name]
     prod_name = input('Enter the name of the product you want to remove: ')
     unit = input(f'Enter the unit of {prod_name}: ')
-    key = prod_name + unit
+    key = make_key(prod_name, unit)
     if(key not in Product.product_ids):
         print('No Product found !')
         return
